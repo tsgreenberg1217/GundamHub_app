@@ -1,5 +1,4 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { enableScreens } from 'react-native-screens';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -20,10 +19,8 @@ type TabIconProps = {
   size: number;
 };
 
-export function AppNavigator() {
-  return (
-    <NavigationContainer>
-      <Tab.Navigator
+export const HomeScreen = () => 
+  <Tab.Navigator
         screenOptions={{
           headerShown: false,
           tabBarStyle: {
@@ -67,6 +64,3 @@ export function AppNavigator() {
           }}
         />
       </Tab.Navigator>
-    </NavigationContainer>
-  );
-}

@@ -19,6 +19,7 @@ import type { CardFilter } from '../types/card';
 import { CARD_FILTERS } from '../types/card';
 import { Colors } from '../theme/colors';
 import { Fonts, FontSizes } from '../theme/typography';
+
 const HORIZONTAL_PADDING = 16;
 const COLUMN_GAP = 10;
 
