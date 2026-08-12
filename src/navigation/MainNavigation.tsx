@@ -3,19 +3,26 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { HomeScreen } from "./HomeScreen";
 
-import { Text, View, Button } from "react-native";
+import { Text, View, Button, TouchableOpacity } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAuthStore } from "../state/auth";
 const Stack = createNativeStackNavigator();
 
 const LoginScreen = () => {
     const insets = useSafeAreaInsets();
     const navigation = useNavigation();
+    const authState = useAuthStore();
+
     return (<View style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}>
         <Text>Login Screen</Text>
         <Button title="Login" onPress={() => navigation.navigate('Home')} />
-    </View>)
+        <Button title={`The count is ${authState.count}`} onPress={() =>
+            authState.setCount(authState.count + 1)
+        } />
+    </View>
+    )
 }
 
 const RootNavigation = () => (

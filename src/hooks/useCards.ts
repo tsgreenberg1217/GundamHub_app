@@ -33,6 +33,8 @@ export function useCards(activeFilter: CardFilter) {
     CARDS_QUERY,
   );
 
+  // QUESTION: is useMemo overkill here?
+
   const filteredCards = useMemo(() => {
     if (!data?.cards) {
       return [];
