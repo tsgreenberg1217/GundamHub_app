@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { enableScreens } from 'react-native-screens';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from "@react-native-vector-icons/material-design-icons/static";
 import { CardBrowserScreen } from '../screens/CardBrowserScreen';
 import { DeckListScreen } from '../screens/DeckListScreen';
 import { ChatScreen } from '../screens/ChatScreen';

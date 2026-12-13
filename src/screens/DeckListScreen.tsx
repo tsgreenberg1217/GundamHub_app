@@ -8,7 +8,7 @@ import {
   Alert,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from "@react-native-vector-icons/material-design-icons/static";
 import { DeckCard } from '../components/DeckCard';
 import { MOCK_DECKS } from '../types/deck';
 import { Colors } from '../theme/colors';
