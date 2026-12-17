@@ -14,27 +14,27 @@ export function createChatStream(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'text/event-stream',
+        Accept: 'text/event-stream',
       },
       body: JSON.stringify(history),
     },
     rawData => {
       try {
         const parsed: AimuroResponse = JSON.parse(rawData);
-        console.log("parsed ", parsed);
-        console.log("parsed completed ", parsed.isComplete);
-        if(parsed.isComplete) {
-          console.log("calling onDone")
+        console.log('parsed ', parsed);
+        console.log('parsed completed ', parsed.isComplete);
+        if (parsed.isComplete) {
+          console.log('calling onDone');
           onDone();
-        }else {
-          console.log("Sending token")
+        } else {
+          console.log('Sending token');
           onToken(parsed.answer);
         }
       } catch {
         // Malformed SSE frame — skip
       }
     },
-    () => onError('Failed to reach The Conduit. Check your connection.'),
+    () => onError('Failed to reach AiMuro. Check your connection.'),
     onDone,
   );
 }

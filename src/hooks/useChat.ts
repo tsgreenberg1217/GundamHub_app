@@ -1,5 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import type { ChatMessage, ChatMessagePayload, ConversationPayload, StatusValue } from '../types/chat';
+import type {
+  ChatMessage,
+  ChatMessagePayload,
+  ConversationPayload,
+  StatusValue,
+} from '../types/chat';
 import { Status } from '../types/chat';
 import { createChatStream } from '../services/chatService';
 import type { SSEClient } from '../services/sseClient';
@@ -21,14 +26,10 @@ export function useChat() {
   }, []);
 
   const send = (text: string) => {
-    console.log("Sending", text);
-    if (!text.trim() || status === Status.Loading || status === Status.Streaming) {
-      return;
-    }
-    console.log("Passed the gaurd block");
+    console.log('Sending', text);
+    if (!text.trim() || clientRef.current != null) return;
 
-    clientRef.current?.close();
-    clientRef.current = null;
+    console.log('Passed the gaurd block');
 
     const userMsg: ChatMessage = {
       id: makeId(),
@@ -54,13 +55,13 @@ export function useChat() {
     ]);
 
     const finalize = () => {
-      console.log("finalizing")
+      console.log('finalizing');
       setMessages(prev =>
         prev.map(m =>
           m.id === assistantId ? { ...m, isStreaming: false } : m,
         ),
       );
-      console.log("setting idle")
+      console.log('setting idle');
       setStatus(Status.Idle);
       clientRef.current = null;
     };
@@ -68,7 +69,7 @@ export function useChat() {
     clientRef.current = createChatStream(
       { conversation } as ConversationPayload,
       token => {
-        setStatus(prev => prev === Status.Loading ? Status.Streaming : prev);
+        setStatus(prev => (prev === Status.Loading ? Status.Streaming : prev));
         setMessages(prev =>
           prev.map(m =>
             m.id === assistantId ? { ...m, content: m.content + token } : m,
