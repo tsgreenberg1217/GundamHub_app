@@ -1,3 +1,10 @@
 {
-  "name": "GundamHub"
+  "name": "GundamHub",
+  "expo": {
+    "name": "GundamHub",
+    "slug": "gundamhub",
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
 }

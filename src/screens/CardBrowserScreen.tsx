@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -30,13 +30,10 @@ export function CardBrowserScreen() {
 
   const { cards, loading, error, refetch } = useCards(activeFilter);
 
-  const displayedCards = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return cards;
-    }
-    const q = searchQuery.toLowerCase();
-    return cards.filter(c => c.name.toLowerCase().includes(q));
-  }, [cards, searchQuery]);
+  const query = searchQuery.toLowerCase();
+  const displayedCards = query.trim()
+    ? cards.filter(c => c.name.toLowerCase().includes(query))
+    : cards;
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
